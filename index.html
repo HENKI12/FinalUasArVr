@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Mobile AR Viewer</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.4/lib/addons/p5.sound.min.js"></script>
+
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.15);
+      --glass-border: rgba(255, 255, 255, 0.2);
+      --accent-color: #ffffff;
+    }
+
+    body {
+      margin: 0;
+      overflow: hidden;
+      background: #000;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Overlay untuk Judul */
+    #header {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    #header h1 {
+      color: white;
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+    }
+
+    #header p {
+      color: rgba(255, 255, 255, 0.7);
+      margin: 0;
+      font-size: 10px;
+    }
+
+    /* Kontainer Tombol */
+    #ui {
+      position: fixed;
+      bottom: 40px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 15px;
+      z-index: 10;
+    }
+
+    .btn {
+      padding: 15px 25px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--glass-border);
+      border-radius: 50px;
+      background: var(--glass-bg);
+      color: white;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn:active {
+      transform: scale(0.9);
+    }
+
+    .btn.active {
+      background: white;
+      color: black;
+      border-color: white;
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+    }
+
+    /* Tombol Reset Khusus */
+    .btn-reset {
+      background: rgba(255, 82, 82, 0.2);
+      border-color: rgba(255, 82, 82, 0.3);
+    }
+
+    .btn-reset:active {
+      background: rgba(255, 82, 82, 0.8);
+    }
+
+    /* Instruksi Tap */
+    #instruction {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      text-align: center;
+      pointer-events: none;
+      opacity: 0.6;
+      font-size: 12px;
+      z-index: 5;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="header">
+    <h1>AR Viewer</h1>
+    <p id="status">Pilih objek untuk memulai</p>
+  </div>
+
+  <div id="instruction">
+    <p>Arahkan kamera dan tap layar untuk meletakkan objek</p>
+  </div>
+
+  <div id="ui">
+    <button id="btn-duck" class="btn" onclick="selectAsset('duck')">Duck</button>
+    <button id="btn-fish" class="btn" onclick="selectAsset('fish')">Fish</button>
+    <button class="btn btn-reset" onclick="resetAR()">Reset</button>
+    
+  </div>
+
+  <script src="sketch.js"></script>
+</body>
+</html>
